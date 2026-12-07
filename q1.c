@@ -1,4 +1,5 @@
-/* Q1. display a welcome message*/
+/* Q1. display a welcome message
+Rania Guedouar and Widad Nori*/
 #include <string.h>
 #include <unistd.h>
 #include <stdlib.h>
