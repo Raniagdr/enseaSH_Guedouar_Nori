@@ -1,4 +1,5 @@
-/* Q4: show the exit code (or the signal) of the previous command in the prompt Rania Guedouar and Widad Nori */
+/* Q4: show the exit code (or the signal) of the previous command in the prompt
+Rania Guedouar and Widad Nori */
 
 #include <stdio.h>
 #include <stdlib.h>
