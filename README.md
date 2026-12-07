@@ -3,15 +3,21 @@
 
 
 Q1 : The program displays a welcome message and the prompt "enseash % ". We use write with STDOUT_FILENO instead of printf, because printf uses a buffer and does not work well with read and write. We made a function print_message to display messages, so we don't repeat the write each time. If write returns -1, the program stops with EXIT_FAILURE.
+
 <img width="1241" height="203" alt="image" src="https://github.com/user-attachments/assets/52884228-03e8-4041-a2fd-8b0c793ca7c1" />
+
 
 Q2 : The shell now runs in a loop : it shows the prompt, reads the command, executes it and shows the prompt again. To read the command we use read on STDIN_FILENO. read does not add the '\0' at the end of the string so we add it ourselves. We also replace the '\n' (Enter key) by '\0', otherwise execlp looks for "date\n" and doesn't find it. We read MAX_INPUT_SIZE - 1 bytes to keep space for the '\0'. 
 To execute the command we use fork : the child does execlp to become the command, and the parent waits for it with wait. We need fork because exec replaces the process, so without it the shell would disappear after the first command. If execlp fails (unknown command), the child prints the error with perror and does exit, otherwise the child would continue in the loop and we would have 2 shells. 
 Difficulty : at first date didn't work because of the '\n' at the end of the input.
+
 <img width="1176" height="181" alt="image" src="https://github.com/user-attachments/assets/a1ee5147-1b32-4375-983f-3f9e11163996" />
 
+
 Q3 : The shell stops when the user types exit or presses ctrl+d, and displays "Bye bye...". We compare the input with "exit" using strncmp (we can't use == on strings because it compares the addresses). We compare strlen("exit") + 1 characters to also check the '\0', so "exitt" doesn't quit the shell. exit is not a real program (execlp didn't find it in Q2), so the shell handles it itself without fork. For ctrl+d, read returns 0. We print a '\n' before "Bye bye..." because the user didn't press Enter.
+
 <img width="1176" height="181" alt="image" src="https://github.com/user-attachments/assets/65d1ba92-a193-4541-bb77-8b8ed02bedc7" />
+
 
 Q4 : The prompt shows the exit code or the signal of the previous command : enseash [exit:0] % or enseash [sign:9] %.
 run_command now returns the status filled by wait. We decode it with the macros seen in TDm1 : WIFEXITED and WEXITSTATUS if the command ended normally, WIFSIGNALED and WTERMSIG if it was killed by a signal.
@@ -22,7 +28,9 @@ Tests :
 - toto (unknown command) gives [exit:1], because the child does exit(EXIT_FAILURE) when execlp fails
 - cat waits for the keyboard, we killed it from another terminal with pkill -9 cat, it gives [sign:9]
 We used cat and not sleep 100 because our shell does not handle arguments yet (Q6).
+
 <img width="947" height="279" alt="image" src="https://github.com/user-attachments/assets/4f92c152-4994-460c-88a0-ad4dc3a454c7" />
+
 
 Q5 : 
 (still in progress)
