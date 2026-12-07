@@ -39,13 +39,13 @@ We want to show the execution time in the prompt, like enseash [exit:0|10ms] %.
  (we can take the time with clock_gettime just before and just after the command (around fork and wait), and compute the difference)
 But, : we are not quite sure yet which clock to use (CLOCK_REALTIME or CLOCK_MONOTONIC) -> CLOCK_MONOTONIC
 
-(First idea of code :)
+(First idea of code : )
 ```
 struct timespec start, end;
 clock_gettime(CLOCK_MONOTONIC, &start);
 status = run_command(input);
 clock_gettime(CLOCK_MONOTONIC, &end);
-duration = 
+duration =
 ```
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 We also downloaded fortune at the end : 
