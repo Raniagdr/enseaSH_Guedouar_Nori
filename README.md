@@ -26,6 +26,6 @@ Q5 :
 
 
 
-About fortune : 
+We also downloaded fortune : 
 <img width="974" height="114" alt="image" src="https://github.com/user-attachments/assets/1c08c84a-5eeb-4c14-83b6-83d0dccf4088" />
 <img width="936" height="50" alt="image" src="https://github.com/user-attachments/assets/2fa26a4d-9c0d-4b92-ac9a-0df8a96790e2" />
