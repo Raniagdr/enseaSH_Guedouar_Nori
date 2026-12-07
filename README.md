@@ -37,7 +37,7 @@ Q5 :
 We want to show the execution time in the prompt, like enseash [exit:0|10ms] %.
 
  (we can take the time with clock_gettime just before and just after the command (around fork and wait), and compute the difference)
-But, : we are not quite sure yet which clock to use (CLOCK_REALTIME or CLOCK_MONOTONIC) 
+But, : we are not quite sure yet which clock to use (CLOCK_REALTIME or CLOCK_MONOTONIC) -> CLOCK_MONOTONIC
 
 
 
