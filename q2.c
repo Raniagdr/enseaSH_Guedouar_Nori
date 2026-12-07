@@ -1,4 +1,5 @@
-/* Q2: REPL*/
+/* Q2: REPL
+Rania Guedouar and Widad Nori*/
 
 #include <stdio.h>
 #include <stdlib.h>
