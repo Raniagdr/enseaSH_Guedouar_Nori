@@ -20,7 +20,7 @@ Q3 : The shell stops when the user types exit or presses ctrl+d, and displays "B
 
 
 Q4 : The prompt shows the exit code or the signal of the previous command : enseash [exit:0] % or enseash [sign:9] %.
-run_command now returns the status filled by wait. We decode it with the macros seen in TDm1 : WIFEXITED and WEXITSTATUS if the command ended normally, WIFSIGNALED and WTERMSIG if it was killed by a signal (slide 48/138 in class).
+run_command now returns the status filled by wait. We decode it with the macros seen in TDm1 : WIFEXITED and WEXITSTATUS if the command ended normally, WIFSIGNALED and WTERMSIG if it was killed by a signal (slide 48/138 in class course).
 We build the prompt with snprintf (it only writes in an array, it doesn't display anything) and then display it with write.
 Before the first command there is no status, so we display the simple prompt (variable command_executed).
 Tests :
@@ -46,6 +46,7 @@ clock_gettime(CLOCK_MONOTONIC, &start);
 status = run_command(input);
 clock_gettime(CLOCK_MONOTONIC, &end);
 duration =
+
 ```
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 We also downloaded fortune at the end : 
