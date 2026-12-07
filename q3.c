@@ -1,4 +1,5 @@
-/* Q3: leave the shell with the "exit" command or with ctrl+d Rania Guedouar and Widad Nori */
+/* Q3: leave the shell with the "exit" command or with ctrl+d 
+Rania Guedouar and Widad Nori */
 
 #include <stdio.h>
 #include <stdlib.h>
