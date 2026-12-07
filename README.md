@@ -1,4 +1,7 @@
 # enseaSH_Guedouar_Nori
+(Rania Guedouar and Widad Nori)
+
+
 Q1 : The program displays a welcome message and the prompt "enseash % ". We use write with STDOUT_FILENO instead of printf, because printf uses a buffer and does not work well with read and write. We made a function print_message to display messages, so we don't repeat the write each time. If write returns -1, the program stops with EXIT_FAILURE.
 <img width="1241" height="203" alt="image" src="https://github.com/user-attachments/assets/52884228-03e8-4041-a2fd-8b0c793ca7c1" />
 
