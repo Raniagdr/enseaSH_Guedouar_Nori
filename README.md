@@ -22,7 +22,11 @@ We used cat and not sleep 100 because our shell does not handle arguments yet (Q
 <img width="947" height="279" alt="image" src="https://github.com/user-attachments/assets/4f92c152-4994-460c-88a0-ad4dc3a454c7" />
 
 Q5 : 
+(still in progress)
+We want to show the execution time in the prompt, like enseash [exit:0|10ms] %.
 
+ (we can take the time with clock_gettime just before and just after the command (around fork and wait), and compute the difference)
+But, : we are not quite sure yet which clock to use (CLOCK_REALTIME or CLOCK_MONOTONIC) 
 
 
 
