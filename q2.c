@@ -1,4 +1,4 @@
-/* Q2: REPL */
+/* Q2: REPL*/
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,28 +10,33 @@
 #define PROMPT "enseash % "
 #define MAX_INPUT_SIZE 128
 
+/* Writes a message on the standard output*/
 void print_message(const char *message) {
     if (write(STDOUT_FILENO, message, strlen(message)) == -1) {
         exit(EXIT_FAILURE);
     }
 }
 
-/* Returns the number of bytes read, 0 if the user pressed ctrl+d */
+/* Reads line typed by user and turns it into a C string, returns the number of bytes read, 0 if the user pressed ctrl+d*/
 int read_input(char *input) {
+    /* keep one byte free for the final '\0' */
     int nb_bytes = read(STDIN_FILENO, input, MAX_INPUT_SIZE - 1);
     if (nb_bytes == -1) {
         perror("read");
         exit(EXIT_FAILURE);
     }
+    /* read does not add the '\0' that ends a C string */
     input[nb_bytes] = '\0';
 
-    /* remove the '\n' added by the Enter key */
+    /* remove the '\n' of the Enter key, otherwise execlp looks for "date\n" */
     if (nb_bytes > 0 && input[nb_bytes - 1] == '\n') {
         input[nb_bytes - 1] = '\0';
     }
     return nb_bytes;
 }
 
+/*executes command in a child process and waits for its end (a child is needed because exec replaces the calling process)
+without fork, the shell itself would disappear*/
 void run_command(const char *command) {
     int status;
     pid_t pid = fork();
@@ -42,13 +47,15 @@ void run_command(const char *command) {
     }
 
     if (pid == 0) {
-        /* child process becomes the command */
+        /* child: becomes the command (1st arg: program to find in PATH, 2nd: argv[0]) */
         execlp(command, command, NULL);
-        perror(command);    /* we only get here if execlp failed */
+
+        /*only if execlp failed, the child must stop here, otherwise it would go back to the loop as a second shell */
+        perror(command);
         exit(EXIT_FAILURE);
     }
 
-    /* parent process waits for the end of the command */
+    /* parent: waits for the child to finish before showing the prompt again */
     if (wait(&status) == -1) {
         perror("wait");
         exit(EXIT_FAILURE);
@@ -63,9 +70,11 @@ int main(void) {
     while (1) {
         print_message(PROMPT);
 
+        /* ctrl+d: end of input, we leave the shell */
         if (read_input(input) == 0) {
             break;
         }
+        /* an empty line (just Enter) is ignored */
         if (strlen(input) > 0) {
             run_command(input);
         }
