@@ -47,6 +47,14 @@ and then :
 
 <img width="931" height="296" alt="image" src="https://github.com/user-attachments/assets/4e43bca4-2dfa-4a58-91c1-e73dd00adf89" />
 
+
+Q6 : Now the shell accepts commands with arguments, like ls -l or hostname -i. Before, "ls -l" was searched as one program name with a space inside. So parse_args splits the line into words with strtok and puts them in args : args[0] is the program, then its arguments, and args ends with NULL (like argv). strtok doesn't copy the words, it replaces the spaces by '\0' in input and returns a pointer to each word. We replaced execlp by execvp because execvp takes an array, and we don't know the number of arguments in advance. The NULL at the end tells execvp where the array stops.
+We test exit on args[0], so "  exit  " with spaces also works.
+
+
+Tests : hostname -i and fortune -s work, sleep 2 gives [exit:0|2010ms], toto -x gives [exit:1|0ms].
+<img width="1175" height="352" alt="image" src="https://github.com/user-attachments/assets/2fdb1f4b-3d31-4a70-b7d5-db40ff8a3abe" />
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 We also downloaded fortune at the end : 
 <img width="974" height="114" alt="image" src="https://github.com/user-attachments/assets/1c08c84a-5eeb-4c14-83b6-83d0dccf4088" />
