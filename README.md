@@ -53,7 +53,10 @@ We test exit on args[0], so "  exit  " with spaces also works.
 
 
 Tests : hostname -i and fortune -s work, sleep 2 gives [exit:0|2010ms], toto -x gives [exit:1|0ms].
+
+
 <img width="1175" height="352" alt="image" src="https://github.com/user-attachments/assets/2fdb1f4b-3d31-4a70-b7d5-db40ff8a3abe" />
+
 
 Q7 : The shell now handles redirections : ls > filelist.txt writes in the file, wc -l < filelist.txt reads the file instead of the keyboard. In parse_command, the word after "<" or ">" is kept as a file name in the struct command, and not put in args. In the child, before execvp, redirect opens the file with open, then dup2 makes the standard output (or input) point to it, and we close fd. It works because exec keeps the open descriptors. We do it in the child, otherwise the shell itself would be redirected. For ">" we use O_WRONLY | O_CREAT | O_TRUNC with the permissions 0644, for "<" O_RDONLY.
 
@@ -61,6 +64,9 @@ Limit : there must be spaces around < and >.
 
 
 Tests : ls > filelist.txt writes the list in the file, wc -l < filelist.txt gives 11, sort -r < filelist.txt > sorted.txt works with both redirections, cat < nofile gives [exit:1].
+
+
+
 <img width="619" height="812" alt="image" src="https://github.com/user-attachments/assets/f8f499b2-7318-4cb8-bb1d-1f589a82809c" />
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
