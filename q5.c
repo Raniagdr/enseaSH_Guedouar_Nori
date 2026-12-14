@@ -135,7 +135,7 @@ int main(void) {
         if (strlen(input) > 0) {
             /* time is measured just before and just after the execution of the command*/
             get_time(&start);
-            status = run_command(input);
+            status = run_command(input); /* fork + exec + wait */
             get_time(&end);
 
             duration = elapsed_ms(start, end);
