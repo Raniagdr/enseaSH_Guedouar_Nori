@@ -80,9 +80,9 @@ void print_prompt_with_status(int status) {
 
     /* snprintf only builds the string in memory (no output), the display is still done by write */
     if (WIFEXITED(status)) {
-        snprintf(prompt, MAX_PROMPT_SIZE, "enseash [exit:%d] %% ", WEXITSTATUS(status));
+        snprintf(prompt, MAX_PROMPT_SIZE, "enseash [exit:%d] %% ", WEXITSTATUS(status)); /*gives number of the exit*/
     } else if (WIFSIGNALED(status)) {
-        snprintf(prompt, MAX_PROMPT_SIZE, "enseash [sign:%d] %% ", WTERMSIG(status));
+        snprintf(prompt, MAX_PROMPT_SIZE, "enseash [sign:%d] %% ", WTERMSIG(status)); /*gives number of signal who killed*/
     } else {
         snprintf(prompt, MAX_PROMPT_SIZE, "%s", PROMPT);
     }
