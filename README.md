@@ -14,7 +14,11 @@ Difficulty : at first date didn't work because of the '\n' at the end of the inp
 <img width="1176" height="181" alt="image" src="https://github.com/user-attachments/assets/a1ee5147-1b32-4375-983f-3f9e11163996" />
 
 
-Q3 : The shell stops when the user types exit or presses ctrl+d, and displays "Bye bye...". We compare the input with "exit" using strncmp (we can't use == on strings because it compares the addresses). We compare strlen("exit") + 1 characters to also check the '\0', so "exitt" doesn't quit the shell. exit is not a real program (execlp didn't find it in Q2), so the shell handles it itself without fork. For ctrl+d, read returns 0. We print a '\n' before "Bye bye..." because the user didn't press Enter.
+Q3 : The shell stops when the user types exit or presses ctrl+d, and displays "Bye bye...". We compare the input with "exit" using strncmp (we can't use == on strings because it compares the addresses). We compare strlen("exit") + 1 characters to also check the '\0', so "exitt" doesn't quit the shell. exit is not a real program (execlp didn't find it in Q2), so the shell handles it itself without fork. 
+
+
+ctrl+d is EOF (End Of File). It is not a signal : the terminal tells the program that the input is finished, so read returns 0. Our shell tests this 0 to quit (we test it first, because when 0 bytes are read there is no text to compare with "exit"). We print a '\n' before "Bye bye..." because the user didn't press Enter.
+Difference with ctrl+c : ctrl+c sends the signal SIGINT that kills the process, ctrl+d doesn't kill anything.
 
 <img width="1176" height="181" alt="image" src="https://github.com/user-attachments/assets/65d1ba92-a193-4541-bb77-8b8ed02bedc7" />
 
@@ -32,22 +36,8 @@ We used cat and not sleep 100 because our shell does not handle arguments yet (Q
 <img width="947" height="279" alt="image" src="https://github.com/user-attachments/assets/4f92c152-4994-460c-88a0-ad4dc3a454c7" />
 
 
-Q5 : 
-(still in progress)
-We want to show the execution time in the prompt, like enseash [exit:0|10ms] %.
-
- (we can take the time with clock_gettime just before and just after the command (around fork and wait), and compute the difference)
-But, : we are not quite sure yet which clock to use (CLOCK_REALTIME or CLOCK_MONOTONIC) -> CLOCK_MONOTONIC
-
-(First idea of code : )
-```
-struct timespec start, end;
-clock_gettime(CLOCK_MONOTONIC, &start);
-status = run_command(input);
-clock_gettime(CLOCK_MONOTONIC, &end);
-duration =
-
-```
+Q5 : Now the prompt also shows how long the command took. To do this we take the time right before calling run_command and right after it returns, and we subtract the two. Since run_command does the fork, the exec and the wait, this gives the real time of the command. We get the time with clock_gettime. We chose CLOCK_MONOTONIC instead of CLOCK_REALTIME, because the real time can change while the command runs (for example if the computer synchronizes its clock), which would give a wrong duration. CLOCK_MONOTONIC only goes forward, so it is made for measuring durations.
+The time is given in a struct timespec, split into seconds and nanoseconds. So we subtract the seconds and the nanoseconds separately, convert both into milliseconds, and add them. The nanoseconds part can be negative, but the total is still right. To test it, we ran cat, waited about 3 seconds and killed it from another terminal : the prompt showed [sign:9|3508ms], which matches the time we waited.
 
 <img width="975" height="402" alt="image" src="https://github.com/user-attachments/assets/c52c03ba-608f-48ed-b563-e6df93010ba3" />
 
